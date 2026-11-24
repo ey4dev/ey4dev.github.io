@@ -341,6 +341,11 @@ a { text-decoration: none; }
     box-shadow: var(--shadow-card);
     transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
+.prose-card h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: .45rem;
+}
 .prose-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 0 0 1px hsl(215 100% 70% / .35), 0 6px 28px hsl(215 40% 60% / .18);
