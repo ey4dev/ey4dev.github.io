@@ -6,6 +6,7 @@
     --blue-dim:    #4d8fe0;
     --blue-faint:  hsl(215 100% 85% / .12);
     --blue-border: hsl(215 100% 70% / .28);
+    --particle-rgb: 111, 171, 255;
 
     --bg:          #f5f7fa;
     --bg-card:     #ffffff;
@@ -301,6 +302,36 @@ a { text-decoration: none; }
     to { transform: scale(4); opacity: 0; }
 }
 .presentacion-cta { align-self: flex-start; }
+
+/* Selector de estilos */
+.theme-switcher {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 999;
+}
+.theme-switcher-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .7rem 1.15rem;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Google Sans', 'Nunito', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    border: 1px solid var(--blue-border);
+    border-radius: 999px;
+    box-shadow: 0 6px 22px hsl(215 40% 10% / .32);
+    cursor: pointer;
+    transition: transform var(--transition), border-color var(--transition), background var(--transition), color var(--transition);
+}
+.theme-switcher-btn:hover {
+    background: var(--blue);
+    color: var(--bg-dark);
+    border-color: var(--blue);
+    transform: translateY(-2px);
+}
 
 /* ─── Separador de sección ────────────────────────────────────────── */
 .section-heading {
@@ -644,6 +675,7 @@ footer a:hover::after {
 /* ─── Accesibilidad: focus visible ──────────────────────────────── */
 .nav-link:focus-visible,
 .btn:focus-visible,
+.theme-switcher-btn:focus-visible,
 footer a:focus-visible,
 #txt-intro .blue-link:focus-visible,
 .social-btn:focus-visible {
@@ -720,10 +752,12 @@ footer a:focus-visible,
     .portada-headline { font-size: 1.9rem; }
     .btn { width: 100%; justify-content: center; }
     .apps-grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; text-align: center; }
+    footer { flex-direction: column; text-align: center; padding-bottom: 5rem; }
     .footer-socials { justify-content: center; }
     .social-links { flex-direction: column; }
     .social-btn { width: 100%; justify-content: center; }
+    .theme-switcher { left: 1rem; right: 1rem; bottom: .9rem; }
+    .theme-switcher-btn { width: 100%; justify-content: center; }
 }
 
 /* ─── Movimiento reducido ────────────────────────────────────────── */

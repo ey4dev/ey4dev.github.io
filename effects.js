@@ -32,10 +32,18 @@ document.querySelectorAll('.btn').forEach(btn => {
     const ctx = canvas.getContext('2d');
 
     let W, H, particles, mouse = { x: -9999, y: -9999 };
+    let particleRGB = '111, 171, 255';
     const COUNT = 70;
     const MAX_DIST = 130;
     const MOUSE_DIST = 110;
     const SPEED = 0.35;
+
+    function updateParticleColor() {
+        const val = getComputedStyle(document.documentElement)
+            .getPropertyValue('--particle-rgb')
+            .trim();
+        particleRGB = val || '111, 171, 255';
+    }
 
     function resize() {
         W = canvas.width = canvas.offsetWidth;
@@ -67,7 +75,7 @@ document.querySelectorAll('.btn').forEach(btn => {
                     ctx.beginPath();
                     ctx.moveTo(p1.x, p1.y);
                     ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = `rgba(111,171,255,${0.18 * (1 - d / MAX_DIST)})`;
+                    ctx.strokeStyle = `rgba(${particleRGB},${0.18 * (1 - d / MAX_DIST)})`;
                     ctx.lineWidth = 0.8;
                     ctx.stroke();
                 }
@@ -78,7 +86,7 @@ document.querySelectorAll('.btn').forEach(btn => {
         particles.forEach(p => {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(111,171,255,0.55)';
+            ctx.fillStyle = `rgba(${particleRGB},0.55)`;
             ctx.fill();
         });
     }
@@ -142,10 +150,16 @@ document.querySelectorAll('.btn').forEach(btn => {
     }, { passive: true });
 
     /* Init */
+    updateParticleColor();
     resize();
     initParticles();
     loop();
     window.addEventListener('resize', () => { resize(); initParticles(); });
+    window.addEventListener('themechange', () => {
+        updateParticleColor();
+        resize();
+        initParticles();
+    });
 
     /* Respetar prefers-reduced-motion */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

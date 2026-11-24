@@ -1,0 +1,399 @@
+/* Codigo hecho por Ey40-0 */
+
+/* ─── Tokens de diseño ─────────────────────────────────────────── */
+:root {
+    --crimson:       #c1292e;
+    --crimson-dark:  #991b1f;
+    --particle-rgb:  193, 41, 46;
+
+    --bg:            #f7f4ee;
+    --bg-card:       #fdfbf7;
+    --bg-dark:       #161513;
+
+    --rule:          #d8d2c5;
+    --ink:           #161513;
+    --text:          #22201d;
+    --text-muted:    #5c5850;
+    --text-light:    #f7f4ee;
+
+    --radius:        0px;
+    --radius-sm:     0px;
+    --transition:    .2s ease;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────── */
+body {
+    font-family: 'Nunito', Georgia, serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+    overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+}
+a { text-decoration: none; }
+
+/* ─── Header ─────────────────────────────────────────────────────── */
+.header-bar {
+    background-color: var(--bg);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+#title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.55rem;
+    font-style: italic;
+    color: var(--ink);
+}
+.nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+.nav-link {
+    color: var(--ink);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding-bottom: .15rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition), color var(--transition);
+}
+.nav-link:hover {
+    color: var(--crimson);
+    border-color: var(--crimson);
+}
+
+/* ─── Layout base ────────────────────────────────────────────────── */
+.section-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 4.5rem 2rem;
+    border-bottom: 1px solid var(--rule);
+}
+.section-wrap + .section-wrap {
+    padding-top: 4.5rem;
+}
+
+/* ─── Portada ────────────────────────────────────────────────────── */
+.seccion-portada {
+    background: var(--bg);
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+}
+#particles-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .22;
+}
+.portada-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 6.5rem 2rem 5.5rem;
+    position: relative;
+    z-index: 1;
+}
+.portada-kicker {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    border-top: 1px solid var(--crimson);
+    border-bottom: 1px solid var(--crimson);
+    padding: .3rem 0;
+    margin-bottom: 1.6rem;
+}
+.portada-headline {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+    letter-spacing: -.02em;
+}
+.portada-headline span {
+    font-style: italic;
+    color: var(--crimson);
+}
+#txt-intro {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 58ch;
+    margin-bottom: 2.2rem;
+}
+#txt-intro strong { color: var(--ink); }
+#txt-intro .blue-link {
+    color: var(--crimson);
+    border-bottom: 1px solid var(--crimson);
+}
+
+/* ─── Botón con Ripple y Selector de Temas ───────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .82rem 1.9rem;
+    background: var(--ink);
+    color: var(--text-light);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+.btn:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+}
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .3);
+    transform: scale(0);
+    animation: ripple-expand .5s linear;
+    pointer-events: none;
+}
+@keyframes ripple-expand {
+    to { transform: scale(4); opacity: 0; }
+}
+
+.theme-switcher {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 999;
+}
+.theme-switcher-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .7rem 1.15rem;
+    background: var(--bg-card);
+    color: var(--ink);
+    font-family: 'Nunito', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+.theme-switcher-btn:hover {
+    background: var(--ink);
+    color: var(--text-light);
+}
+
+/* ─── Separador de sección ────────────────────────────────────────── */
+.section-heading {
+    font-size: 2rem;
+    color: var(--ink);
+    margin-bottom: 2.2rem;
+    padding-bottom: .7rem;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+.section-heading::after {
+    content: '§';
+    color: var(--crimson);
+    font-size: 1.2rem;
+}
+
+/* ─── Sobre mí / Servicios ────────────────────────────────────────── */
+.prose-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+.prose-card {
+    background: transparent;
+    border-top: 2px solid var(--ink);
+    padding: 1.3rem 0 0;
+    font-size: .98rem;
+    color: var(--text-muted);
+    transition: border-color var(--transition);
+}
+.prose-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: .6rem;
+    color: var(--ink);
+}
+.prose-card:hover {
+    border-top-color: var(--crimson);
+}
+
+/* ─── Tecnologías ─────────────────────────────────────────────────── */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1.5rem;
+}
+.tech-categoria { border-top: 1px solid var(--ink); padding-top: 1rem; }
+.tech-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tech-pill {
+    padding: .2rem .6rem;
+    border: 1px solid var(--rule);
+    font-size: .78rem;
+    color: var(--ink);
+}
+
+/* ─── Aplicaciones ─────────────────────────────────────────────────── */
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.app-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color var(--transition);
+}
+.app-card:hover { border-top-color: var(--crimson); }
+.app-icon {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--rule);
+    padding: 4px;
+}
+.app-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.app-card h3 { font-size: 1.45rem; }
+.app-card p { font-size: .96rem; color: var(--text-muted); flex-grow: 1; }
+
+/* ─── Contacto ─────────────────────────────────────────────────────── */
+.contact-box {
+    background: var(--bg-card);
+    border: 1px solid var(--ink);
+    padding: 2.8rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 640px;
+}
+.contact-box .section-heading {
+    margin-bottom: .3rem;
+}
+.contact-box p { font-size: 1rem; color: var(--text-muted); }
+.social-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .58rem 1.1rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: background var(--transition), color var(--transition);
+}
+.social-btn:hover {
+    background: var(--ink);
+    color: var(--text-light);
+}
+.social-btn svg { flex-shrink: 0; }
+
+/* ─── Footer ─────────────────────────────────────────────────────── */
+footer {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: 1.8rem 2.5rem;
+    font-size: .84rem;
+}
+.footer-socials { display: flex; align-items: center; gap: 1.2rem; }
+.footer-socials a { color: #b9b2a4; display: flex; transition: color var(--transition); }
+.footer-socials a:hover { color: var(--crimson); }
+
+/* ─── Accesibilidad: focus visible ──────────────────────────────── */
+.nav-link:focus-visible,
+.btn:focus-visible,
+.theme-switcher-btn:focus-visible,
+footer a:focus-visible,
+.social-btn:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 3px;
+}
+
+/* ─── Animaciones de entrada con stagger ─────────────────────────── */
+.fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s ease, transform .5s ease;
+}
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+    .header-bar { padding: .9rem 1.2rem; flex-wrap: wrap; gap: .6rem; }
+    .nav-bar { gap: 1rem; }
+    .section-wrap { padding: 3.5rem 1.2rem; }
+    .section-wrap + .section-wrap { padding-top: 3.5rem; }
+    .portada-inner { padding: 4.5rem 1.2rem 4rem; }
+    .contact-box { padding: 2rem 1.3rem; }
+    footer { padding: 1.4rem 1.2rem 5rem; }
+}
+@media (max-width: 480px) {
+    .btn { width: 100%; justify-content: center; }
+    .apps-grid { grid-template-columns: 1fr; }
+    .social-links { flex-direction: column; }
+    .social-btn { width: 100%; justify-content: center; }
+    footer { flex-direction: column; text-align: center; }
+    .theme-switcher { left: 1rem; right: 1rem; bottom: .9rem; }
+    .theme-switcher-btn { width: 100%; justify-content: center; }
+}
+
+/* ─── Movimiento reducido ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+    .fade-up { opacity: 1; transform: none; }
+}
