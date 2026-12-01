@@ -9,6 +9,7 @@ const SITE = {
   tiktok:    'https://www.tiktok.com/@ey4dev',
   reddit:    'https://www.reddit.com/user/Ey40_0/',
   x:         'https://x.com/como_m_llmo',
+  whatsapp:  'https://wa.me/56954945120',
 };
 
 /* SVG icons (inline, sin dependencias externas) */
@@ -29,6 +30,23 @@ document.addEventListener('DOMContentLoaded', () => {
   /* data-site="github-link" → href del enlace de GitHub */
   document.querySelectorAll('[data-site="github-link"]').forEach(el => {
     el.href = SITE.github;
+  });
+
+  /* data-site="whatsapp-link" → href del enlace de WhatsApp */
+  document.querySelectorAll('[data-site="whatsapp-link"]').forEach(el => {
+    el.href = SITE.whatsapp;
+  });
+
+  /* data-site="contact-socials" → inyecta botones de redes en la sección Contacto */
+  document.querySelectorAll('[data-site="contact-socials"]').forEach(el => {
+    el.className = 'social-links';
+    el.innerHTML = `
+      <a href="${SITE.instagram}" class="social-btn social-btn--instagram" target="_blank" rel="noopener" aria-label="Instagram de ${SITE.autor}">${_ICONS.instagram} Instagram</a>
+      <a href="${SITE.tiktok}"    class="social-btn social-btn--tiktok"    target="_blank" rel="noopener" aria-label="TikTok de ${SITE.autor}">${_ICONS.tiktok} TikTok</a>
+      <a href="${SITE.github}"    class="social-btn social-btn--github"    target="_blank" rel="noopener" aria-label="GitHub de ${SITE.autor}">${_ICONS.github} GitHub</a>
+      <a href="${SITE.reddit}"    class="social-btn social-btn--reddit"    target="_blank" rel="noopener" aria-label="Reddit de ${SITE.autor}">${_ICONS.reddit} Reddit</a>
+      <a href="${SITE.x}"         class="social-btn social-btn--x"         target="_blank" rel="noopener" aria-label="X (Twitter) de ${SITE.autor}">${_ICONS.x} X</a>
+    `;
   });
 
   /* data-site="footer-socials" → inyecta los iconos de redes sociales

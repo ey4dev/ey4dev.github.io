@@ -1,16 +1,16 @@
 /* theme-switcher.js — Selector de 10 estilos visuales para demostracion */
 (function () {
     const THEMES = [
-        { name: 'Brutalista',     href: 'styles/brutalist-style.css' },
-        { name: 'Neobrutalismo',  href: 'styles/neobrutalism-style.css' },
-        { name: 'Terminal',       href: 'styles/terminal-style.css' },
-        { name: 'Glass Aurora',   href: 'styles/glass-aurora-style.css' },
-        { name: 'Editorial',      href: 'styles/editorial-style.css' },
-        { name: 'Cyberpunk',      href: 'styles/cyberpunk-style.css' },
-        { name: 'Minimal Zen',    href: 'styles/minimal-zen-style.css' },
-        { name: 'Synthwave',      href: 'styles/synthwave-style.css' },
-        { name: 'Neumorfismo',    href: 'styles/neumorphism-style.css' },
-        { name: 'Lujo Noir',      href: 'styles/luxury-noir-style.css' },
+        { name: 'Brutalista',     href: 'static/styles/brutalist-style.css' },
+        { name: 'Neobrutalismo',  href: 'static/styles/neobrutalism-style.css' },
+        { name: 'Terminal',       href: 'static/styles/terminal-style.css' },
+        { name: 'Glass Aurora',   href: 'static/styles/glass-aurora-style.css' },
+        { name: 'Editorial',      href: 'static/styles/editorial-style.css' },
+        { name: 'Cyberpunk',      href: 'static/styles/cyberpunk-style.css' },
+        { name: 'Minimal Zen',    href: 'static/styles/minimal-zen-style.css' },
+        { name: 'Synthwave',      href: 'static/styles/synthwave-style.css' },
+        { name: 'Neumorfismo',    href: 'static/styles/neumorphism-style.css' },
+        { name: 'Lujo Noir',      href: 'static/styles/luxury-noir-style.css' },
     ];
 
     const STORAGE_KEY = 'ey4-theme-index';

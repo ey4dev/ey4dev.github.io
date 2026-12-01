@@ -16,7 +16,7 @@ Este documento define las normas obligatorias para cualquier asistente de IA que
 
 ## 2. Guía de Escritura CSS
 
-Todo archivo CSS del proyecto (en especial los ubicados en `styles/`) debe seguir exactamente la misma estructura y convención que `styles/main-style.css`:
+Todo archivo CSS del proyecto (en especial los ubicados en `static/styles/`) debe seguir exactamente la misma estructura y convención que `static/styles/brutalist-style.css`:
 
 1. **Encabezado:** Iniciar con `/* Codigo hecho por Ey40-0 */`.
 2. **Separadores de sección:** Usar el formato `/* ─── Nombre de sección ─────────────────────────────────────────── */`.
@@ -54,7 +54,7 @@ Todo archivo CSS del proyecto (en especial los ubicados en `styles/`) debe segui
 ## 4. HTML Semántico, Rutas y Compatibilidad
 
 - **Semántica:** Usar correctamente `header`, `nav`, `main`, `section`, `article` y `footer`, respetando la jerarquía de encabezados (`h1` → `h2` → `h3`).
-- **Rutas relativas:** Usar siempre rutas relativas (`styles/main-style.css`, `effects.js`, `supo/assets/...`) y evitar barras iniciales (`/`) para asegurar compatibilidad tanto en GitHub Pages como al abrir los archivos localmente (`file://`).
+- **Rutas relativas:** Usar siempre rutas relativas (`static/styles/brutalist-style.css`, `static/js/effects.js`, `apps/supo/assets/...`) y evitar barras iniciales (`/`) para asegurar compatibilidad tanto en GitHub Pages como al abrir los archivos localmente (`file://`).
 - **Integridad de scripts:** Conservar los atributos y selectores usados por `site-config.js` (`data-site="..."`) y `effects.js` (`#particles-canvas`, `.fade-up`, `.btn`).
 - **SEO y metadatos:** Mantener actualizados `lang="es"`, `<meta name="description">`, Open Graph, Twitter Cards y JSON-LD cuando cambie el enfoque del contenido.
 
