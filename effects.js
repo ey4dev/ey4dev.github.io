@@ -1,14 +1,79 @@
-/* ── Animaciones de entrada al hacer scroll ── */
-const observer = new IntersectionObserver((entries) => {
+/* ── Animaciones de entrada y reactividad al hacer scroll ── */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
         }
     });
-}, { threshold: 0.08 });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+document.querySelectorAll('.fade-up').forEach(el => {
+    if (reducedMotion) {
+        el.classList.add('visible');
+    } else {
+        revealObserver.observe(el);
+    }
+});
+
+/* ── Seguimiento de sección activa + barra de progreso + parallax suave ── */
+(function () {
+    const root = document.documentElement;
+    const header = document.querySelector('.header-bar');
+    const hero = document.querySelector('.seccion-portada');
+    const sections = Array.from(document.querySelectorAll('main article[id]'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+    let ticking = false;
+
+    function updateOnScroll() {
+        ticking = false;
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+        root.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+        if (header) {
+            header.classList.toggle('scrolled', scrollTop > 24);
+        }
+
+        if (hero && !reducedMotion) {
+            const heroH = Math.max(1, hero.offsetHeight);
+            const heroProgress = Math.min(1, Math.max(0, scrollTop / heroH));
+            root.style.setProperty('--hero-progress', heroProgress.toFixed(4));
+        }
+
+        /* Sección activa en viewport */
+        const probeY = scrollTop + window.innerHeight * 0.35;
+        let activeId = '';
+        sections.forEach(sec => {
+            const top = sec.offsetTop;
+            const bottom = top + sec.offsetHeight;
+            const inView = probeY >= top && probeY < bottom;
+            sec.classList.toggle('in-view', inView);
+            if (inView) activeId = sec.id;
+        });
+
+        navLinks.forEach(link => {
+            const target = link.getAttribute('href').slice(1);
+            link.classList.toggle('active', target === activeId);
+        });
+    }
+
+    function requestUpdate() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateOnScroll);
+        }
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    window.addEventListener('themechange', requestUpdate);
+    updateOnScroll();
+})();
 
 /* ── Ripple effect en botones ── */
 document.querySelectorAll('.btn').forEach(btn => {

@@ -253,20 +253,58 @@ a { text-decoration: none; }
 /* ─── Tecnologías ─────────────────────────────────────────────────── */
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 1.3rem;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.8rem;
 }
 .tech-categoria {
     background: var(--bg-card);
     border: 1px solid var(--gold-border);
-    padding: 1.2rem;
+    padding: 1.65rem 1.75rem;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
-.tech-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tech-categoria:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+}
+.tech-categoria h3 {
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--gold);
+    margin-bottom: 1.15rem;
+}
+.tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
 .tech-pill {
-    padding: .22rem .7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .5rem .95rem;
     border: 1px solid var(--gold-border);
+    background: var(--gold-faint);
     color: var(--gold-light);
-    font-size: .76rem;
+    font-size: .84rem;
+    cursor: default;
+    transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
+}
+.tech-pill .tech-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform var(--transition);
+}
+.tech-pill:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+}
+.tech-pill:hover .tech-icon {
+    transform: scale(1.15);
 }
 
 /* ─── Aplicaciones ─────────────────────────────────────────────────── */
@@ -364,6 +402,26 @@ footer a:focus-visible,
 }
 
 /* ─── Animaciones de entrada con stagger ─────────────────────────── */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left center;
+    z-index: 1000;
+    pointer-events: none;
+}
+.nav-link.active {
+    color: var(--gold-light);
+}
+.presentacion-texto {
+    transform: translateY(calc(var(--hero-progress, 0) * 28px));
+    opacity: calc(1 - var(--hero-progress, 0) * 0.4);
+    will-change: transform, opacity;
+}
 .fade-up {
     opacity: 0;
     transform: translateY(18px);
@@ -372,6 +430,29 @@ footer a:focus-visible,
 .fade-up.visible {
     opacity: 1;
     transform: translateY(0);
+}
+.prose-card,
+.tech-categoria,
+.app-card {
+    opacity: 0;
+    transform: translateY(16px);
+}
+.fade-up.visible .prose-card,
+.fade-up.visible .tech-categoria,
+.fade-up.visible .app-card {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .5s ease, transform .5s ease, border-color var(--transition), box-shadow var(--transition);
+}
+.fade-up.visible .prose-card:nth-child(2),
+.fade-up.visible .tech-categoria:nth-child(2) { transition-delay: .1s; }
+.fade-up.visible .prose-card:nth-child(3) { transition-delay: .18s; }
+.fade-up.visible .prose-card:hover,
+.fade-up.visible .tech-categoria:hover,
+.fade-up.visible .app-card:hover {
+    transform: translateY(-4px);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    transition-delay: 0s;
 }
 
 /* ─── Responsive ─────────────────────────────────────────────────── */
@@ -399,5 +480,5 @@ footer a:focus-visible,
         transition: none !important;
         animation: none !important;
     }
-    .fade-up { opacity: 1; transform: none; }
+    .fade-up, .prose-card, .tech-categoria, .app-card, .presentacion-texto { opacity: 1; transform: none; }
 }

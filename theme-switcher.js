@@ -1,7 +1,7 @@
 /* theme-switcher.js — Selector de 10 estilos visuales para demostracion */
 (function () {
     const THEMES = [
-        { name: 'Original',       href: 'styles/main-style.css' },
+        { name: 'Brutalista',     href: 'styles/brutalist-style.css' },
         { name: 'Neobrutalismo',  href: 'styles/neobrutalism-style.css' },
         { name: 'Terminal',       href: 'styles/terminal-style.css' },
         { name: 'Glass Aurora',   href: 'styles/glass-aurora-style.css' },

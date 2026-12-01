@@ -277,23 +277,62 @@ a { text-decoration: none; }
 /* ─── Tecnologías ─────────────────────────────────────────────────── */
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 1.3rem;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.8rem;
 }
 .tech-categoria {
     background: var(--glass-bg);
     backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
-    padding: 1.2rem;
+    padding: 1.65rem 1.75rem;
+    transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
 }
-.tech-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tech-categoria:hover {
+    transform: translateY(-4px);
+    background: var(--glass-bg-hi);
+    border-color: rgba(167, 139, 250, .45);
+    box-shadow: var(--shadow-card);
+}
+.tech-categoria h3 {
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--cyan);
+    margin-bottom: 1.15rem;
+}
+.tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
 .tech-pill {
-    padding: .25rem .75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .5rem .98rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .16);
     color: var(--text-light);
-    font-size: .78rem;
+    font-size: .84rem;
+    cursor: default;
+    transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.tech-pill .tech-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform var(--transition);
+}
+.tech-pill:hover {
+    transform: translateY(-3px);
+    background: rgba(167, 139, 250, .26);
+    border-color: var(--cyan);
+    box-shadow: 0 6px 18px rgba(34, 211, 238, .22);
+}
+.tech-pill:hover .tech-icon {
+    transform: scale(1.16) rotate(-4deg);
 }
 
 /* ─── Aplicaciones ─────────────────────────────────────────────────── */
@@ -396,6 +435,26 @@ footer a:focus-visible,
 }
 
 /* ─── Animaciones de entrada con stagger ─────────────────────────── */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--violet), var(--cyan), var(--pink));
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left center;
+    z-index: 1000;
+    pointer-events: none;
+}
+.nav-link.active {
+    color: var(--cyan);
+}
+.presentacion-texto {
+    transform: translateY(calc(var(--hero-progress, 0) * 30px));
+    opacity: calc(1 - var(--hero-progress, 0) * 0.42);
+    will-change: transform, opacity;
+}
 .fade-up {
     opacity: 0;
     transform: translateY(20px);
@@ -404,6 +463,29 @@ footer a:focus-visible,
 .fade-up.visible {
     opacity: 1;
     transform: translateY(0);
+}
+.prose-card,
+.tech-categoria,
+.app-card {
+    opacity: 0;
+    transform: translateY(18px);
+}
+.fade-up.visible .prose-card,
+.fade-up.visible .tech-categoria,
+.fade-up.visible .app-card {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .45s ease, transform .45s ease, background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.fade-up.visible .prose-card:nth-child(2),
+.fade-up.visible .tech-categoria:nth-child(2) { transition-delay: .1s; }
+.fade-up.visible .prose-card:nth-child(3) { transition-delay: .18s; }
+.fade-up.visible .prose-card:hover,
+.fade-up.visible .tech-categoria:hover,
+.fade-up.visible .app-card:hover {
+    transform: translateY(-5px);
+    transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    transition-delay: 0s;
 }
 
 /* ─── Responsive ─────────────────────────────────────────────────── */
@@ -432,5 +514,5 @@ footer a:focus-visible,
         transition: none !important;
         animation: none !important;
     }
-    .fade-up { opacity: 1; transform: none; }
+    .fade-up, .prose-card, .tech-categoria, .app-card, .presentacion-texto { opacity: 1; transform: none; }
 }
