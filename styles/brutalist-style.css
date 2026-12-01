@@ -106,7 +106,8 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.3rem clamp(1.5rem, 5vw, 4rem);
+    gap: 1rem 2rem;
+    padding: 1.3rem clamp(1.25rem, 5vw, 4rem);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -137,7 +138,9 @@ a {
     color: var(--text);
     letter-spacing: .08em;
     padding: .35rem .8rem;
+    margin: .1rem 0;
     border: 1px solid var(--border-white);
+    flex-shrink: 0;
     transition: transform var(--transition-fast), border-color var(--transition), box-shadow var(--transition);
 }
 #title:hover {
@@ -255,15 +258,17 @@ a {
     box-shadow: -4px 0 0 var(--accent);
 }
 .portada-headline {
-    font-size: clamp(3rem, 9vw, 6.8rem);
+    font-size: clamp(2.25rem, 8.5vw, 6.8rem);
     font-weight: 700;
     color: var(--text);
-    line-height: .96;
+    line-height: 1.02;
     letter-spacing: -.04em;
     margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 .portada-headline span {
     display: inline-block;
+    padding-right: .08em;
+    margin-top: .08em;
     background: var(--accent-gradient);
     background-size: 300% 300%;
     -webkit-background-clip: text;
@@ -368,7 +373,7 @@ a {
 
 /* ─── Separador de sección ────────────────────────────────────────── */
 .section-heading {
-    font-size: clamp(2.1rem, 5.2vw, 4rem);
+    font-size: clamp(1.65rem, 5vw, 4rem);
     color: var(--text);
     text-transform: uppercase;
     letter-spacing: -.03em;
@@ -488,7 +493,7 @@ a {
 }
 .tech-pills {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr));
     gap: 1.25rem;
 }
 .tech-pill {
@@ -535,7 +540,7 @@ a {
 }
 .apps-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: clamp(2.5rem, 5vw, 4rem);
 }
 /* Tarjeta brutalista: esquinas blancas + 1/3 superior como banner */
@@ -813,12 +818,12 @@ footer a:focus-visible,
 }
 @media (max-width: 700px) {
     .header-bar {
-        padding: 1.1rem 1.4rem;
+        padding: 1rem 1.25rem;
         flex-wrap: wrap;
-        gap: 1rem;
+        gap: .85rem 1.25rem;
     }
     .nav-bar {
-        gap: 1.1rem;
+        gap: .75rem 1.2rem;
         flex-wrap: wrap;
     }
     .seccion-portada {
@@ -828,25 +833,46 @@ footer a:focus-visible,
         grid-template-columns: 1fr;
     }
     footer {
-        padding: 2rem 1.4rem 6rem;
+        padding: 2rem 1.25rem 6rem;
     }
 }
 @media (max-width: 480px) {
+    .section-wrap {
+        padding: 4.5rem 1.25rem;
+    }
+    .section-wrap + .section-wrap {
+        padding-top: 4.5rem;
+    }
+    .portada-inner {
+        padding: 4.5rem 1.25rem;
+    }
     .btn {
         width: 100%;
+    }
+    .app-card {
+        min-height: 430px;
+    }
+    .app-icon {
+        height: 145px;
+        flex: 0 0 145px;
     }
     .app-card .btn {
         width: calc(100% - 3rem);
         margin: 0 1.5rem 1.8rem;
     }
     .app-card h3 {
-        padding: 1.8rem 1.5rem 0;
+        padding: 1.6rem 1.5rem 0;
     }
     .app-card p {
         padding: 0 1.5rem;
     }
     .tech-pills {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+        gap: .85rem;
+    }
+    .tech-pill {
+        padding: .9rem 1rem;
+        font-size: .84rem;
     }
     .social-links {
         flex-direction: column;

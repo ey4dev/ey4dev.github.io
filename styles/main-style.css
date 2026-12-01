@@ -358,7 +358,7 @@ a { text-decoration: none; }
 }
 .prose-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 1.2rem;
 }
 .prose-card {
@@ -389,7 +389,7 @@ a { text-decoration: none; }
 }
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
     gap: 1.4rem;
 }
 .tech-categoria {
@@ -444,7 +444,7 @@ a { text-decoration: none; }
 }
 .apps-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
 }
 .app-card {
@@ -751,7 +751,7 @@ footer a:focus-visible,
 @media (max-width: 480px) {
     .portada-headline { font-size: 1.9rem; }
     .btn { width: 100%; justify-content: center; }
-    .apps-grid { grid-template-columns: 1fr; }
+    .prose-grid, .tech-grid, .apps-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; text-align: center; padding-bottom: 5rem; }
     .footer-socials { justify-content: center; }
     .social-links { flex-direction: column; }

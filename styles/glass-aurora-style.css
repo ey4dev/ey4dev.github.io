@@ -151,6 +151,8 @@ a { text-decoration: none; }
     margin-bottom: 1.1rem;
 }
 .portada-headline span {
+    display: inline-block;
+    padding-right: .08em;
     background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -249,7 +251,7 @@ a { text-decoration: none; }
 /* ─── Sobre mí / Servicios ────────────────────────────────────────── */
 .prose-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 1.4rem;
 }
 .prose-card {
@@ -277,7 +279,7 @@ a { text-decoration: none; }
 /* ─── Tecnologías ─────────────────────────────────────────────────── */
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
     gap: 1.8rem;
 }
 .tech-categoria {
@@ -338,7 +340,7 @@ a { text-decoration: none; }
 /* ─── Aplicaciones ─────────────────────────────────────────────────── */
 .apps-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
 }
 .app-card {
@@ -500,7 +502,7 @@ footer a:focus-visible,
 }
 @media (max-width: 480px) {
     .btn { width: 100%; justify-content: center; }
-    .apps-grid { grid-template-columns: 1fr; }
+    .prose-grid, .tech-grid, .apps-grid { grid-template-columns: 1fr; }
     .social-links { flex-direction: column; }
     .social-btn { width: 100%; justify-content: center; }
     footer { flex-direction: column; text-align: center; }
