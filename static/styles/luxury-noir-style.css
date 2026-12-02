@@ -133,7 +133,8 @@ a { text-decoration: none; }
 }
 .portada-headline span {
     display: inline-block;
-    padding-right: .08em;
+    padding: .04em .1em .18em 0;
+    line-height: 1.15;
     background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
